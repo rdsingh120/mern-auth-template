@@ -20,7 +20,7 @@ const App = () => {
   if (isCheckingAuth) return <div>Loading...</div>;
 
   return (
-    <>
+    <div className="min-h-screen flex justify-center bg-linear-to-br from-gray-900 via-gray-800 to-black">
       <Routes>
         <Route element={<RoleRoute />}>
           <Route path="/" element={<Dashboard />} />
@@ -37,7 +37,7 @@ const App = () => {
 
         <Route path="*" element={<NotFound />} />
       </Routes>
-    </>
+    </div>
   );
 };
 export default App;

@@ -35,53 +35,51 @@ const RegisterPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-gray-900 via-gray-800 to-black">
-      <form
-        onSubmit={handleSubmit}
-        className="flex flex-col gap-6 w-full max-w-sm p-8 rounded-2xl 
+    <form
+      onSubmit={handleSubmit}
+      className="flex flex-col self-center gap-6 w-full max-w-sm p-8 rounded-2xl 
         bg-white/10 backdrop-blur-xl border border-white/20 
         shadow-2xl text-gray-100"
-      >
-        <Title text="Register" />
-        {error && <Error error={error} />}
-        <Input
-          label="Name"
-          name="name"
-          placeholder="Enter your name"
-          value={userDetails.name}
-          onChange={handleChange}
-          required
-        />
-        <Input
-          label="Email"
-          name="email"
-          type="email"
-          placeholder="Enter your email"
-          value={userDetails.email}
-          onChange={handleChange}
-          required
-        />
-        <Input
-          label="Password"
-          name="password"
-          type="password"
-          placeholder="Enter your password"
-          value={userDetails.password}
-          onChange={handleChange}
-          required
-        />
-        <Button
-          text={isLoading ? "Registering..." : "Register"}
-          disabled={isLoading || !(userDetails.name && userDetails.email && userDetails.password)}
-        />
-        <p className="text-sm text-center text-gray-300 mt-2">
-          Already have an account?{" "}
-          <Link to="/login" className="text-blue-400 hover:text-blue-300 hover:underline">
-            Login
-          </Link>
-        </p>
-      </form>
-    </div>
+    >
+      <Title text="Register" />
+      {error && <Error error={error} />}
+      <Input
+        label="Name"
+        name="name"
+        placeholder="Enter your name"
+        value={userDetails.name}
+        onChange={handleChange}
+        required
+      />
+      <Input
+        label="Email"
+        name="email"
+        type="email"
+        placeholder="Enter your email"
+        value={userDetails.email}
+        onChange={handleChange}
+        required
+      />
+      <Input
+        label="Password"
+        name="password"
+        type="password"
+        placeholder="Enter your password"
+        value={userDetails.password}
+        onChange={handleChange}
+        required
+      />
+      <Button
+        text={isLoading ? "Registering..." : "Register"}
+        disabled={isLoading || !(userDetails.name && userDetails.email && userDetails.password)}
+      />
+      <p className="text-sm text-center text-gray-300 mt-2">
+        Already have an account?{" "}
+        <Link to="/login" className="text-blue-400 hover:text-blue-300 hover:underline">
+          Login
+        </Link>
+      </p>
+    </form>
   );
 };
 export default RegisterPage;
