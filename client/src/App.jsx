@@ -1,13 +1,13 @@
 import { useEffect } from "react";
 import useAuthStore from "./store/auth.store";
 import { Route, Routes } from "react-router-dom";
-import LoginPage from "./pages/LoginPage";
 import Dashboard from "./pages/Dashboard";
-import RegisterPage from "./pages/RegisterPage";
 import PublicOnlyRoute from "./routes/PublicOnlyRoute";
 import AdminPage from "./pages/AdminPage";
 import RoleRoute from "./routes/RoleRoute";
-import NotFound from "./pages/NotFound";
+import NotFound from "./features/auth/NotFound";
+import Login from "./features/auth/Login";
+import Register from "./features/auth/Register";
 
 const App = () => {
   const checkAuth = useAuthStore((state) => state.checkAuth);
@@ -27,8 +27,8 @@ const App = () => {
         </Route>
 
         <Route element={<PublicOnlyRoute />}>
-          <Route path="/register" element={<RegisterPage />} />
-          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/login" element={<Login />} />
         </Route>
 
         <Route element={<RoleRoute roles={["admin"]} />}>

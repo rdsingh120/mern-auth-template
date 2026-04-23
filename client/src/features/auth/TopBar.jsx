@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import Button from "./Button";
-import useAuthStore from "../store/auth.store";
+import Button from "../../components/Button";
+import useAuthStore from "../../store/auth.store";
 
 const TopBar = () => {
   const navigate = useNavigate();

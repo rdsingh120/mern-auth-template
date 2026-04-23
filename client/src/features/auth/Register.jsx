@@ -1,12 +1,12 @@
 import { useState } from "react";
-import Button from "../components/Button";
-import Input from "../components/Input";
-import Title from "../components/Title";
-import useAuthStore from "../store/auth.store";
-import Error from "../components/Error";
+import Button from "../../components/Button";
+import Input from "../../components/Input";
+import Title from "../../components/Title";
+import useAuthStore from "../../store/auth.store";
+import Error from "../../components/Error";
 import { Link, useNavigate } from "react-router-dom";
 
-const RegisterPage = () => {
+const Register = () => {
   const navigate = useNavigate();
 
   // AuthStore
@@ -82,4 +82,4 @@ const RegisterPage = () => {
     </form>
   );
 };
-export default RegisterPage;
+export default Register;
